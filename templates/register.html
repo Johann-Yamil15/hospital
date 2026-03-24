@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Hospital San Rafael</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-cyan-50 p-4">
+
+    <div class="w-full max-w-2xl">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                    <i data-lucide="heart" class="w-8 h-8 text-blue-600"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">Hospital San Rafael</h1>
+                <p class="text-gray-600">Crear Nueva Cuenta</p>
+            </div>
+
+            <div id="success-box"
+                class="hidden flex items-center gap-2 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 mb-6">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                <span>¡Registro exitoso! Redirigiendo al inicio de sesión...</span>
+            </div>
+
+            <form id="register-form" onsubmit="handleSubmit(event)" class="space-y-5">
+
+                {% csrf_token %}<div id="main-error-box"
+                    class="hidden flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                    <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                    <span id="main-error-message"></span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Nombre
+                            Completo</label>
+                        <div class="relative">
+                            <i data-lucide="user"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input id="fullName" type="text" required
+                                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                                placeholder="Juan Pérez" />
+                        </div>
+                        <p id="error-fullName" class="hidden text-red-600 text-sm mt-1"></p>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Correo
+                            Electrónico</label>
+                        <div class="relative">
+                            <i data-lucide="mail"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input id="email" type="email" required
+                                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                                placeholder="tu@email.com" />
+                        </div>
+                        <p id="error-email" class="hidden text-red-600 text-sm mt-1"></p>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                        <div class="relative">
+                            <i data-lucide="phone"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input id="phone" type="tel" required
+                                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                                placeholder="+52 123 456 7890" />
+                        </div>
+                        <p id="error-phone" class="hidden text-red-600 text-sm mt-1"></p>
+                    </div>
+
+                    <div>
+                        <label for="birthDate" class="block text-sm font-medium text-gray-700 mb-2">Fecha de
+                            Nacimiento</label>
+                        <div class="relative">
+                            <i data-lucide="calendar"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input id="birthDate" type="date" required
+                                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" />
+                        </div>
+                        <p id="error-birthDate" class="hidden text-red-600 text-sm mt-1"></p>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+                        <div class="relative">
+                            <i data-lucide="lock"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input id="password" type="password" required
+                                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                                placeholder="••••••••" />
+                        </div>
+                        <p id="error-password" class="hidden text-red-600 text-sm mt-1"></p>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirmar
+                            Contraseña</label>
+                        <div class="relative">
+                            <i data-lucide="lock"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input id="confirmPassword" type="password" required
+                                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                                placeholder="••••••••" />
+                        </div>
+                        <p id="error-confirmPassword" class="hidden text-red-600 text-sm mt-1"></p>
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition duration-200 shadow-md hover:shadow-lg mt-6">
+                    Registrarse
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-sm text-gray-600">
+                ¿Ya tienes una cuenta?
+                <a href="{% url 'login' %}" class="text-blue-600 hover:text-blue-700 font-medium">
+                    Inicia sesión
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        function showMainError(message) {
+            const errorBox = document.getElementById("main-error-box");
+            document.getElementById("main-error-message").textContent = message;
+            errorBox.classList.remove("hidden");
+        }
+
+        function showFieldError(fieldId, message) {
+            const errorElement = document.getElementById(`error-${fieldId}`);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.classList.remove("hidden");
+            }
+        }
+
+        function clearErrors() {
+            document.getElementById("main-error-box").classList.add("hidden");
+            const errorFields = ['fullName', 'email', 'phone', 'birthDate', 'password', 'confirmPassword'];
+            errorFields.forEach(field => {
+                const el = document.getElementById(`error-${field}`);
+                if (el) {
+                    el.classList.add("hidden");
+                    el.textContent = "";
+                }
+            });
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const birthDate = document.getElementById("birthDate").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            let hasError = false;
+
+            // Validaciones al estilo react-hook-form
+            const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+            if (!emailRegex.test(email)) {
+                showFieldError("email", "Correo inválido");
+                hasError = true;
+            }
+
+            if (password.length < 6) {
+                showFieldError("password", "Mínimo 6 caracteres");
+                hasError = true;
+            }
+
+            if (password !== confirmPassword) {
+                showFieldError("confirmPassword", "Las contraseñas no coinciden");
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // --- NUEVA LÓGICA DE GUARDADO CON DJANGO ---
+
+            // 1. Obtener el token CSRF de seguridad de Django
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            // 2. Enviar los datos al backend
+            try {
+                // Asumiendo que la ruta en urls.py se llama 'register'
+                const response = await fetch("{% url 'register' %}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken // Token requerido por Django
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        phone,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                // 3. Manejar la respuesta del servidor
+                if (!response.ok) {
+                    showMainError(data.error || "Error al procesar el registro.");
+                    return;
+                }
+
+                // Mostrar éxito y ocultar formulario
+                document.getElementById("register-form").style.display = "none";
+                document.getElementById("success-box").classList.remove("hidden");
+
+                // Redirigir al login
+                setTimeout(() => {
+                    window.location.href = "{% url 'login' %}";
+                }, 2000);
+
+            } catch (error) {
+                showMainError("Error de conexión con el servidor. Intenta más tarde.");
+            }
+        }
+    </script>
+</body>
+
+</html>

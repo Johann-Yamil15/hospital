@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Hospital San Rafael</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-cyan-50 p-4">
+
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                    <i data-lucide="heart" class="w-8 h-8 text-blue-600"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">Hospital San Rafael</h1>
+                <p class="text-gray-600">Iniciar Sesión</p>
+            </div>
+
+            <div class="flex gap-2 mb-6 p-1 bg-gray-100 rounded-lg">
+                <button type="button" id="btn-patient" onclick="handleUserTypeChange('patient')" class="flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition bg-blue-600 text-white shadow-md">
+                    Paciente
+                </button>
+                <button type="button" id="btn-doctor" onclick="handleUserTypeChange('doctor')" class="flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition text-gray-600 hover:text-gray-900 hover:bg-gray-50">
+                    Doctor
+                </button>
+                <button type="button" id="btn-staff" onclick="handleUserTypeChange('staff')" class="flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition text-gray-600 hover:text-gray-900 hover:bg-gray-50">
+                    Admin
+                </button>
+            </div>
+
+            <div id="info-staff" class="hidden mb-4 p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700">
+                <p class="font-medium">Modo Administrador</p>
+                <p class="text-xs mt-1">Acceso completo al sistema</p>
+            </div>
+            
+            <div id="info-doctor" class="hidden mb-4 p-3 bg-teal-50 border border-teal-200 rounded-lg text-sm text-teal-700">
+                <p class="font-medium">Modo Personal Médico</p>
+                <p class="text-xs mt-1">Gestión de sus citas asignadas</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleSubmit(event)" class="space-y-5">
+                {% csrf_token %}
+                <div id="error-box" class="hidden flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                    <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                    <span id="error-message"></span>
+                </div>
+
+                <div>
+                    <label id="label-email" for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                        Correo Electrónico
+                    </label>
+                    <div class="relative">
+                        <div id="icon-container" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i id="input-icon" data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <input
+                            id="email"
+                            type="text"
+                            class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                            placeholder="tu@email.com"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                        Contraseña
+                    </label>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                        <input
+                            id="password"
+                            type="password"
+                            class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                            placeholder="••••••••"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition duration-200 shadow-md hover:shadow-lg">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div id="register-link" class="mt-6 text-center text-sm text-gray-600">
+                ¿No tienes una cuenta?
+                <a href="{% url 'register' %}" class="text-blue-600 hover:text-blue-700 font-medium">
+                    Regístrate aquí
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+
+        // Estado inicial
+        let currentUserType = "patient";
+
+        function showError(message) {
+            const errorBox = document.getElementById("error-box");
+            const errorMessage = document.getElementById("error-message");
+            errorMessage.textContent = message;
+            errorBox.classList.remove("hidden");
+        }
+
+        function hideError() {
+            document.getElementById("error-box").classList.add("hidden");
+        }
+
+        function handleUserTypeChange(type) {
+            currentUserType = type;
+            hideError();
+            
+            // Limpiar inputs
+            document.getElementById("email").value = "";
+            document.getElementById("password").value = "";
+
+            // Elementos del DOM a modificar
+            const btnPatient = document.getElementById("btn-patient");
+            const btnDoctor = document.getElementById("btn-doctor");
+            const btnStaff = document.getElementById("btn-staff");
+            
+            const infoStaff = document.getElementById("info-staff");
+            const infoDoctor = document.getElementById("info-doctor");
+            const registerLink = document.getElementById("register-link");
+            
+            const labelEmail = document.getElementById("label-email");
+            const inputEmail = document.getElementById("email");
+            const iconContainer = document.getElementById("icon-container");
+
+            // Resetear estilos de los botones
+            const inactiveClass = "flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition text-gray-600 hover:text-gray-900 hover:bg-gray-50";
+            btnPatient.className = inactiveClass;
+            btnDoctor.className = inactiveClass;
+            btnStaff.className = inactiveClass;
+
+            // Ocultar info boxes
+            infoStaff.classList.add("hidden");
+            infoDoctor.classList.add("hidden");
+
+            // Aplicar cambios según el tipo seleccionado
+            if (type === "patient") {
+                btnPatient.className = "flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition bg-blue-600 text-white shadow-md";
+                registerLink.classList.remove("hidden");
+                labelEmail.textContent = "Correo Electrónico";
+                inputEmail.placeholder = "tu@email.com";
+                iconContainer.innerHTML = '<i data-lucide="mail" class="w-5 h-5"></i>';
+            } 
+            else if (type === "doctor") {
+                btnDoctor.className = "flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition bg-teal-600 text-white shadow-md";
+                infoDoctor.classList.remove("hidden");
+                registerLink.classList.add("hidden");
+                labelEmail.textContent = "Usuario";
+                inputEmail.placeholder = "usuario_doctor";
+                iconContainer.innerHTML = '<i data-lucide="stethoscope" class="w-5 h-5"></i>';
+            } 
+            else if (type === "staff") {
+                btnStaff.className = "flex-1 py-2.5 px-3 rounded-md font-medium text-sm transition bg-slate-600 text-white shadow-md";
+                infoStaff.classList.remove("hidden");
+                registerLink.classList.add("hidden");
+                labelEmail.textContent = "Clave de Administrador";
+                inputEmail.placeholder = "UTTT8IDGS";
+                iconContainer.innerHTML = '<i data-lucide="user" class="w-5 h-5"></i>';
+            }
+
+            // Re-renderizar el icono dinámico
+            lucide.createIcons();
+        }
+
+        async function handleSubmit(e) { // ¡No olvides poner 'async'!
+            e.preventDefault();
+            hideError();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            // Validación básica solo para pacientes (para no bloquear el SQLi de admin/doctor)
+            if (currentUserType === "patient") {
+                if (!email || !password) {
+                    showError("Por favor completa todos los campos");
+                    return;
+                }
+                const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+                if (!emailRegex.test(email)) {
+                    showError("Formato de correo inválido");
+                    return;
+                }
+            }
+
+            // --- NUEVA LÓGICA DE LOGIN CON DJANGO ---
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            try {
+                // Asumiendo que la ruta en urls.py se llama 'login'
+                const response = await fetch("{% url 'login' %}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        user_type: currentUserType // Enviamos qué pestaña está seleccionada
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.error || "Error al iniciar sesión.");
+                    return;
+                }
+
+                // Redirigir según la respuesta del backend
+                if (data.redirect_url) {
+                     window.location.href = data.redirect_url; // Ej. lleva a /dashboard/
+                }
+
+            } catch (error) {
+                showError("Error de conexión con el servidor.");
+            }
+        }
+    </script>
+</body>
+</html>
